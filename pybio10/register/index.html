@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Register for PyBio-10 | Avyagraha Research and Analytics LLP</title>
-<meta name="description" content="Register for PyBio-10: Python for Life Sciences, 16-26 Nov 2026. Students Rs. 1,499, professionals Rs. 1,999, incl. GST. Last date: 15 Nov 2026, 5 PM IST.">
+<meta name="description" content="Register for PyBio-10: Python for Life Sciences, 16-26 Nov 2026. Students Rs. 1,499, professionals Rs. 1,999, incl. GST. Last date: 17 Nov 2026, 6 PM IST.">
 <meta name="theme-color" content="#0A1424">
 <link rel="canonical" href="https://aviqlabs.com/pybio10/register/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Avyagraha Research and Analytics LLP">
 <meta property="og:url" content="https://aviqlabs.com/pybio10/register/">
 <meta property="og:title" content="Register for PyBio-10: Python for Life Sciences">
-<meta property="og:description" content="16 to 26 Nov 2026, live online. Students Rs. 1,499, professionals Rs. 1,999, incl. GST. Last date: 15 Nov 2026, 5:00 PM IST.">
+<meta property="og:description" content="16 to 26 Nov 2026, live online. Students Rs. 1,499, professionals Rs. 1,999, incl. GST. Last date: 17 Nov 2026, 6:00 PM IST.">
 <meta property="og:image" content="https://aviqlabs.com/images/pybio10-brochure.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../images/img01.png" type="image/png">
@@ -111,7 +111,8 @@ footer{border-top:1px solid var(--rule);padding:22px 0;font-size:.88rem;color:va
 <header><div class="wrap"><a href="../../"><img src="../../images/img01.png" width="204" height="180" alt="Avyagraha: home"></a><a href="../">PyBio-10 · Python for Life Sciences</a></div></header>
 <main><div class="wrap" id="app">
   <h1>Register for <span>PyBio-10</span></h1>
-  <p class="lead">16 to 26 Nov 2026 (Sunday 22 Nov holiday) · 6:30 to 8:30 PM IST · Online, live. Fees include GST.<br><b>Last date to register: 15 Nov 2026, 5:00 PM IST.</b></p>
+  <p class="lead">16 to 26 Nov 2026 (Sunday 22 Nov holiday) · 6:30 to 8:30 PM IST · Online, live. Fees include GST.<br><b>Last date to register: 17 Nov 2026, 6:00 PM IST.</b></p>
+  <p id="regClosed" class="closed" hidden>Online registration for PyBio-10 closed on 17 Nov 2026 at 6:00 PM IST. For a late seat, WhatsApp <a href="https://wa.me/918310579116?text=I%20would%20like%20to%20register%20for%20PyBio-10">+91 83105 79116</a> or <a href="https://wa.me/919030305677?text=I%20would%20like%20to%20register%20for%20PyBio-10">+91 90303 05677</a>.</p>
   <p id="notReady" class="closed" hidden>Online registration opens shortly. To reserve a seat now, WhatsApp <a href="https://wa.me/918310579116?text=I%20would%20like%20to%20register%20for%20PyBio-10">+91 83105 79116</a> or <a href="https://wa.me/919030305677?text=I%20would%20like%20to%20register%20for%20PyBio-10">+91 90303 05677</a>.</p>
 
   <form id="reg" novalidate>
@@ -199,6 +200,9 @@ var DRAFT_KEY = "pybio10-draft";
   var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   if (!mobile) { document.documentElement.className += " desktop"; document.querySelector(".desktop-note").hidden = false; }
   if (!BACKEND_URL) { $("notReady").hidden = false; form.hidden = true; return; }
+  /* Registration closes automatically at this time (IST). */
+  var CLOSES_AT = new Date("2026-11-17T18:00:00+05:30").getTime();
+  if (Date.now() >= CLOSES_AT) { $("regClosed").hidden = false; form.hidden = true; return; }
 
   /* ---- draft: keeps typed details if the browser reloads after the UPI app ---- */
   var FIELDS = ["name","email","phone","designation","institution","department","city","utr","payer"];

@@ -1500,9 +1500,13 @@ input,textarea{caret-color:var(--br-500)}
 .ab-node:hover .ab-shadow,.ab-node:focus-visible .ab-shadow{opacity:.75}
 .ab-node:hover .ab-halo,.ab-node:focus-visible .ab-halo{fill:url(#abHaloFill);stroke:rgba(24,88,136,.55)}
 
-/* the phone top strip only ever carried the PyBio-10 announcement;
-   with the cohort complete it would be an empty band */
-@media(max-width:820px){.topbar{display:none}}
+/* Winter School on Python announcement (Dec 2026): cyan accent */
+.nav-reg{background:#5CE1E6}
+.nav-reg:hover{background:#8BEBEF}
+.tb-new{color:#5CE1E6 !important}
+.menu .menu-new{color:#5CE1E6}
+/* mid widths: keep the strip on one line; 5eriMitra and Contact are in the menu below */
+@media(min-width:821px) and (max-width:1279px){.topbar .tb-right a:not(.tb-new){display:none}.topbar .tb-left span:nth-child(2){display:none}}
 
 /* ---------- AERIAL: slow sliding slideshow (Dec 2026) ---------------
    Frames sit side by side and travel together: the outgoing photo

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
 <script>document.documentElement.className+=" js";</script>
-<link rel="stylesheet" href="css/styles-v4.css?v=20261027a">
+<link rel="stylesheet" href="css/styles-v4.css?v=20261209p">
 <link rel="preload" as="image" href="media/hero-network-poster.jpg" fetchpriority="high">
 <link rel="icon" href="images/img01.png" type="image/png">
 <link rel="apple-touch-icon" href="images/img01.png">
@@ -78,7 +78,6 @@
       <a href="tel:+918310579116"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>+91 83105 79116</a>
     </div>
     <div class="tb-right">
-      <a class="tb-new" href="pybio10/">PyBio-10: register by 17 Nov, 6 PM →</a>
       <a href="#work">5eriMitra</a>
       <a href="#contact">Contact</a>
     </div>
@@ -89,7 +88,7 @@
 <header class="site">
   <div class="wrap nav">
     <a class="brand" href="#top">
-      <picture><source media="(max-width:1040px)" srcset="images/img32.png"><img class="brand-logo" src="images/img01.png" width="204" height="180" alt="Avyagraha Research and Analytics LLP"></picture>
+      <img class="brand-logo" src="images/img32.png" width="204" height="180" alt="Avyagraha Research and Analytics LLP">
     </a>
     <nav class="menu" id="menu" aria-label="Main">
       <a href="#about">About-us</a>
@@ -97,12 +96,10 @@
       <a href="#work">5eriMitra</a>
       <a href="#research">Research</a>
       <a href="#events">Training</a>
-      <a class="menu-new" href="pybio10/">PyBio-10</a>
       <a href="#invited-talks">Talks</a>
       <a href="#contact">Contact</a>
       <a class="enq" href="#collaborate">Collaborate</a>
     </nav>
-    <a class="nav-reg" href="pybio10/register/">Register: PyBio-10</a>
     <button class="burger" id="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -195,6 +192,42 @@
             <stop offset="60%" stop-color="#3C7FE0" stop-opacity=".12"/>
             <stop offset="100%" stop-color="#3C7FE0" stop-opacity="0"/>
           </radialGradient>
+          <!-- 3D capability orbs: a lit sphere body, a bevelled rim,
+               a glass highlight and a soft contact shadow -->
+          <radialGradient id="abOrb" cx="38%" cy="30%" r="78%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="42%" stop-color="#EEF6FE"/>
+            <stop offset="72%" stop-color="#C9E2F8"/>
+            <stop offset="100%" stop-color="#86BDEB"/>
+          </radialGradient>
+          <linearGradient id="abDepth" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="45%" stop-color="#0F4C8C" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#0F4C8C" stop-opacity=".22"/>
+          </linearGradient>
+          <radialGradient id="abOrbHi" cx="38%" cy="30%" r="78%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="45%" stop-color="#F4FAFF"/>
+            <stop offset="80%" stop-color="#DCEEFC"/>
+            <stop offset="100%" stop-color="#A9D2F4"/>
+          </radialGradient>
+          <linearGradient id="abRim" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#BFE6FF"/>
+            <stop offset="35%" stop-color="#4FA6EC"/>
+            <stop offset="75%" stop-color="#1F6FBE"/>
+            <stop offset="100%" stop-color="#0E3D73"/>
+          </linearGradient>
+          <linearGradient id="abGloss" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".95"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="abHaloFill" cx="50%" cy="50%" r="50%">
+            <stop offset="78%" stop-color="#45B6F0" stop-opacity="0"/>
+            <stop offset="92%" stop-color="#45B6F0" stop-opacity=".16"/>
+            <stop offset="100%" stop-color="#45B6F0" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="abShadow" x="-40%" y="-40%" width="180%" height="190%">
+            <feGaussianBlur stdDeviation="9"/>
+          </filter>
         </defs>
 
         <line class="ab-link ab-l1" x1="360" y1="360" x2="360" y2="360"/>
@@ -421,20 +454,14 @@
       <h2>Aerial Intelligence &amp; Geospatial Insights</h2>
       <p>Survey-grade mapping, terrain modelling, progress monitoring and asset inspection using drone, DGPS and GIS analytics.</p>
     </div>
-    <div class="geo-gal" id="geoGal">
-      <div class="geo-stage">
-        <button class="geo-nav geo-prev" type="button" onclick="geoMove(-1)" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button class="geo-nav geo-next" type="button" onclick="geoMove(1)" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-        <div class="geo-slide active" data-cap="Aerial View"><img width="788" height="478" loading="lazy" decoding="async" src="images/img51.jpg" alt="Sample drone survey output: georeferenced orthomosaic of a surveyed site"></div>
-        <div class="geo-slide" data-cap="DEM"><img width="1198" height="769" loading="lazy" decoding="async" src="images/img52.jpg" alt="Sample drone survey output: digital elevation model with graded elevation ramp"></div>
-        <div class="geo-slide" data-cap="Point Cloud"><img width="976" height="735" loading="lazy" decoding="async" src="images/img53.jpg" alt="Sample drone survey output: dense 3D point cloud of a building complex"></div>
-        <div class="geo-slide" data-cap="Contour Overlay"><img width="1200" height="434" loading="lazy" decoding="async" src="images/img54.jpg" alt="Sample drone survey output: contour drawing overlaid on aerial imagery"></div>
-        <div class="geo-slide" data-cap="Progress Monitoring"><img width="1200" height="430" loading="lazy" decoding="async" src="images/img55.jpg" alt="Sample drone survey output: same site compared across two survey dates"></div>
-        <div class="geo-slide" data-cap="Site Inspection"><img width="1200" height="683" loading="lazy" decoding="async" src="images/img56.jpg" alt="Sample drone survey output: wide aerial panorama of an active construction site"></div>
-        <div class="geo-count" id="geoCount">1 / 6</div>
-      </div>
-      <p class="geo-cap" id="geoCap" aria-live="polite">Aerial View</p>
-      <div class="geo-dots"><button class="geo-dot active" type="button" onclick="geoShow(0)" aria-label="Show Aerial View" aria-current="true"></button><button class="geo-dot" type="button" onclick="geoShow(1)" aria-label="Show DEM"></button><button class="geo-dot" type="button" onclick="geoShow(2)" aria-label="Show Point Cloud"></button><button class="geo-dot" type="button" onclick="geoShow(3)" aria-label="Show Contour Overlay"></button><button class="geo-dot" type="button" onclick="geoShow(4)" aria-label="Show Progress Monitoring"></button><button class="geo-dot" type="button" onclick="geoShow(5)" aria-label="Show Site Inspection"></button></div>
+    <div class="geo-drift" id="geoDrift" role="region" aria-label="Sample drone survey outputs">
+      <figure class="gd-card" tabindex="0" role="button" aria-label="View Aerial View full size"><img width="788" height="478" loading="lazy" decoding="async" src="images/img51.jpg" alt="Sample drone survey output: georeferenced orthomosaic of a surveyed site"><figcaption class="gd-cap">Aerial View</figcaption></figure>
+      <figure class="gd-card" tabindex="0" role="button" aria-label="View DEM full size"><img width="1198" height="769" loading="lazy" decoding="async" src="images/img52.jpg" alt="Sample drone survey output: digital elevation model with graded elevation ramp"><figcaption class="gd-cap">DEM</figcaption></figure>
+      <figure class="gd-card" tabindex="0" role="button" aria-label="View Point Cloud full size"><img width="976" height="735" loading="lazy" decoding="async" src="images/img53.jpg" alt="Sample drone survey output: dense 3D point cloud of a building complex"><figcaption class="gd-cap">Point Cloud</figcaption></figure>
+      <figure class="gd-card" tabindex="0" role="button" aria-label="View Contour Overlay full size"><img width="1200" height="434" loading="lazy" decoding="async" src="images/img54.jpg" alt="Sample drone survey output: contour drawing overlaid on aerial imagery"><figcaption class="gd-cap">Contour Overlay</figcaption></figure>
+      <figure class="gd-card" tabindex="0" role="button" aria-label="View Progress Monitoring full size"><img width="1200" height="430" loading="lazy" decoding="async" src="images/img55.jpg" alt="Sample drone survey output: same site compared across two survey dates"><figcaption class="gd-cap">Progress Monitoring</figcaption></figure>
+      <figure class="gd-card" tabindex="0" role="button" aria-label="View Site Inspection full size"><img width="1200" height="683" loading="lazy" decoding="async" src="images/img56.jpg" alt="Sample drone survey output: wide aerial panorama of an active construction site"><figcaption class="gd-cap">Site Inspection</figcaption></figure>
+      <button class="gd-play" id="gdPlay" type="button" aria-label="Pause moving photos" hidden><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12z"/></svg></button>
     </div>
     <div class="geo-facts">
       <div><b>Survey &amp; Mapping</b><span>Orthomosaics, boundaries, CAD, as-built surveys.</span></div>
@@ -519,10 +546,11 @@
     <div class="sec-head">
       <span class="kick">Training and workshops</span>
       <h2>Programmes and cohorts we have run.</h2>
-      <p>Hands-on, live cohorts delivered by Dr. Avinash Gopa and team. Now enrolling: <a href="pybio10/">PyBio-10, Python for Life Sciences</a> (16 to 26 Nov 2026).</p>
+      <p>Hands-on, live cohorts delivered by Dr. Avinash Gopa and team.</p>
     </div>
     <div class="ev-grid">
-      <a class="ev-tile" data-d="0" href="pybio10/"><div class="ev-photo"><span class="ev-badge ev-badge-open">Registrations open</span><img width="1200" height="848" loading="lazy" decoding="async" src="images/pybio10-brochure.jpg" alt="PyBio-10: Python for Life Sciences brochure, first page"><span class="ev-view"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Details and registration</span></div><figcaption class="ev-cap"><b>PyBio-10: Python for Life Sciences</b><span>10-day online programme, 16 to 26 Nov 2026 · Register by 17 Nov, 6 PM</span></figcaption></a>
+      <a class="ev-tile" data-d="0" href="winter-school/"><div class="ev-photo"><span class="ev-badge">Registrations open</span><img width="1200" height="848" loading="lazy" decoding="async" src="winter-school/tile.jpg?v=202612091603" alt="Winter School on Python for Agricultural Research brochure cover"><span class="ev-view"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Details and registration</span></div><figcaption class="ev-cap"><b>Winter School on Python for Agricultural Research</b><span>With SKUAST-Kashmir, 21 Dec 2026 to 11 Jan 2027</span></figcaption></a>
+      <a class="ev-tile" data-d="0" href="pybio10/PyBio-10-Brochure.pdf" target="_blank" rel="noopener"><div class="ev-photo"><span class="ev-badge">Brochure PDF</span><img width="1200" height="848" loading="lazy" decoding="async" src="images/pybio10-brochure.jpg" alt="PyBio-10: Python for Life Sciences brochure, first page"><span class="ev-view"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg> Open brochure</span></div><figcaption class="ev-cap"><b>PyBio-10: Python for Life Sciences</b><span>10-day online programme, Nov 2026</span></figcaption></a>
 <a class="ev-tile" data-d="1" href="https://drive.google.com/file/d/1OXPyNSdDXEZ93dtJ_DakilUeB8t7hLXU/view?usp=sharing" target="_blank" rel="noopener"><div class="ev-photo"><span class="ev-badge">Brochure PDF</span><img width="1200" height="849" loading="lazy" decoding="async" src="images/img04-brochure.jpg" alt="Multi-Domain AI Training brochure, first page"><span class="ev-view"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg> Open brochure</span></div><figcaption class="ev-cap"><b>Multi-Domain AI Training</b><span>21-day programme, Jun 2025</span></figcaption></a>
       <figure class="ev-tile" data-d="1" onclick="openLightbox(this)" role="button" tabindex="0"><div class="ev-photo"><img width="1040" height="585" loading="lazy" decoding="async" src="images/img05.jpg" alt="1 Month Internship Programme"><span class="ev-view"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3M11 8v6M8 11h6"/></svg> View</span></div><figcaption class="ev-cap"><b>1 Month Internship Programme</b><span>1-month cohort, Jul 2025</span></figcaption></figure>
       <a class="ev-tile" data-d="2" href="https://drive.google.com/file/d/1HWC8y0PZfF0OOUBSAxlP6T_AQA6PkHeH/view?usp=sharing" target="_blank" rel="noopener"><div class="ev-photo"><span class="ev-badge">Brochure PDF</span><img width="760" height="538" loading="lazy" decoding="async" src="images/img06.jpg" alt="R-Stat 7-Day Programme"><span class="ev-view"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg> Open brochure</span></div><figcaption class="ev-cap"><b>R-Stat 7-Day Programme</b><span>Hands-on R, Aug 2025</span></figcaption></a>
@@ -543,6 +571,23 @@
       <h2>Knowledge shared beyond our lab.</h2>
     </div>
     <div class="it-grid" id="talksGrid">
+      <div class="it-card">
+        <div class="it-frame">
+          <button class="it-nav it-prev" onclick="itMove(this,-1)" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="it-nav it-next" onclick="itMove(this,1)" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          <div class="it-slide active"><img width="1400" height="1054" loading="lazy" decoding="async" src="images/cbp-agromet26-1.jpg" alt="Dr. Avinash Gopa leading the hands-on AI/ML session for agrometeorology scientists"></div>
+          <div class="it-slide"><img width="1280" height="963" loading="lazy" decoding="async" src="images/cbp-agromet26-2.jpg" alt="Dr. Avinash Gopa explaining how models generate data and data generates models"></div>
+          <div class="it-slide"><img width="1400" height="1054" loading="lazy" decoding="async" src="images/cbp-agromet26-3.jpg" alt="Dr. Avinash Gopa felicitated by the organisers after the session"></div>
+          <div class="it-slide"><img width="1400" height="1054" loading="lazy" decoding="async" src="images/cbp-agromet26-4.jpg" alt="Memento presented to Dr. Avinash Gopa at the capacity building programme"></div>
+          <div class="it-dots"><button class="it-dot active" onclick="itShow(this.closest('.it-frame'),0)" aria-label="Photo 1"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),1)" aria-label="Photo 2"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),2)" aria-label="Photo 3"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),3)" aria-label="Photo 4"></button></div>
+          <div class="it-count">1 / 4</div>
+        </div>
+        <div class="it-body">
+          <span class="kick">10th Capacity Building Programme</span>
+          <h3>Agromet Database Management &amp; Analysis using AI/ML</h3>
+          <div class="it-meta"><span>November 2026</span><span>AICRPAM-CRIDA, Hyderabad &amp; AICRP on Agrometeorology, UAS Bangalore</span></div>
+        </div>
+      </div>
       <div class="it-card">
         <div class="it-frame">
           <button class="it-nav it-prev" onclick="itMove(this,-1)" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -621,7 +666,7 @@
           <div class="it-meta"><span>July 2026</span><span>IIPM, Bengaluru</span></div>
         </div>
       </div>
-<div class="it-card">
+      <div class="it-card" hidden>
         <div class="it-frame">
           <button class="it-nav it-prev" onclick="itMove(this,-1)" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button class="it-nav it-next" onclick="itMove(this,1)" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -774,7 +819,47 @@
       <span class="kick">Conclaves and exhibitions</span>
       <h2>Where we show the work.</h2>
     </div>
-    <div class="ev-grid is-centered">
+    <div class="it-grid is-two">
+      <div class="it-card">
+        <div class="it-frame">
+          <button class="it-nav it-prev" onclick="itMove(this,-1)" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="it-nav it-next" onclick="itMove(this,1)" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          <div class="it-slide active"><img width="1280" height="963" loading="lazy" decoding="async" src="images/inagmet26-4.jpg" alt="Dr. Avinash Gopa demonstrating Avyagraha drone analytics to a visitor at INAGMET 2026"></div>
+          <div class="it-slide"><img width="1280" height="963" loading="lazy" decoding="async" src="images/inagmet26-5.jpg" alt="Dr. Avinash Gopa interviewed by C5 News at the Avyagraha stall, INAGMET 2026"></div>
+          <div class="it-slide"><img width="1280" height="963" loading="lazy" decoding="async" src="images/inagmet26-2.jpg" alt="Avyagraha team at the company stall, INAGMET 2026"></div>
+          <div class="it-slide"><img width="1280" height="963" loading="lazy" decoding="async" src="images/inagmet26-3.jpg" alt="The Avyagraha stall with research posters and drone survey display, INAGMET 2026"></div>
+          <div class="it-slide"><img width="963" height="1280" loading="lazy" decoding="async" src="images/inagmet26-1.jpg" alt="Avyagraha team at the INAGMET 2026 photo frame, UAS GKVK, Bengaluru"></div>
+          <div class="it-slide"><img width="1280" height="960" loading="lazy" decoding="async" src="images/inagmet26-6.jpg" alt="Inaugural session of INAGMET 2026, International Conference on Agrometeorological Intelligence for Digital Agriculture"></div>
+          <div class="it-dots"><button class="it-dot active" onclick="itShow(this.closest('.it-frame'),0)" aria-label="Photo 1"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),1)" aria-label="Photo 2"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),2)" aria-label="Photo 3"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),3)" aria-label="Photo 4"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),4)" aria-label="Photo 5"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),5)" aria-label="Photo 6"></button></div>
+          <div class="it-count">1 / 6</div>
+        </div>
+        <div class="it-body">
+          <span class="kick">Exhibition</span>
+          <h3>INAGMET 2026: International Conference on Agrometeorological Intelligence for Digital Agriculture</h3>
+          <div class="it-meta"><span>26&ndash;28 Nov 2026</span><span>UAS, GKVK, Bengaluru</span></div>
+        </div>
+      </div>
+      <div class="it-card">
+        <div class="it-frame">
+          <button class="it-nav it-prev" onclick="itMove(this,-1)" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="it-nav it-next" onclick="itMove(this,1)" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          <div class="it-slide active"><img width="1400" height="1050" loading="lazy" decoding="async" src="images/bts26-2.jpg" alt="Visitor at the TBI-CIEHB pavilion, where Avyagraha presented its work at Bengaluru Tech Summit 2026"></div>
+          <div class="it-slide"><img width="1400" height="1050" loading="lazy" decoding="async" src="images/bts26-6.jpg" alt="Dr. Avinash Gopa explaining Avyagraha services to a visitor at Bengaluru Tech Summit 2026"></div>
+          <div class="it-slide"><img width="1400" height="1050" loading="lazy" decoding="async" src="images/bts26-5.jpg" alt="Visitor reviewing Avyagraha brochures at Bengaluru Tech Summit 2026"></div>
+          <div class="it-slide"><img width="1280" height="960" loading="lazy" decoding="async" src="images/bts26-4.jpg" alt="Students talking with the Avyagraha team at Bengaluru Tech Summit 2026"></div>
+          <div class="it-slide"><img width="1280" height="960" loading="lazy" decoding="async" src="images/bts26-3.jpg" alt="Avyagraha team with TBI-CIEHB colleagues at the Bengaluru Tech Summit 2026 stall"></div>
+          <div class="it-slide"><img width="1400" height="1053" loading="lazy" decoding="async" src="images/bts26-1.jpg" alt="Avyagraha team at the #BTS2026 sign, Bangalore International Exhibition Centre"></div>
+          <div class="it-dots"><button class="it-dot active" onclick="itShow(this.closest('.it-frame'),0)" aria-label="Photo 1"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),1)" aria-label="Photo 2"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),2)" aria-label="Photo 3"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),3)" aria-label="Photo 4"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),4)" aria-label="Photo 5"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),5)" aria-label="Photo 6"></button></div>
+          <div class="it-count">1 / 6</div>
+        </div>
+        <div class="it-body">
+          <span class="kick">Exhibition</span>
+          <h3>Bengaluru Tech Summit 2026</h3>
+          <div class="it-meta"><span>17&ndash;19 Nov 2026</span><span>BIEC, Bengaluru</span><span>With TBI-CIEHB, UHS Bagalkot</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ev-grid is-centered ev-after">
 <figure class="ev-tile" data-d="0" onclick="openLightbox(this)" role="button" tabindex="0"><div class="ev-photo"><img width="1040" height="692" loading="lazy" decoding="async" src="images/img10.jpg" alt="RISE Conclave 2026"><span class="ev-view"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3M11 8v6M8 11h6"/></svg> View</span></div><figcaption class="ev-cap"><b>RISE Conclave 2026</b><span>CSIR-NAL, CSIR-CFTRI &amp; CSIR-4PI</span></figcaption></figure>
       <figure class="ev-tile" data-d="1" onclick="openLightbox(this)" role="button" tabindex="0"><div class="ev-photo"><img width="1040" height="693" loading="lazy" decoding="async" src="images/img11.jpg" alt="Agri Startup Conclave 2.0"><span class="ev-view"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3M11 8v6M8 11h6"/></svg> View</span></div><figcaption class="ev-cap"><b>Agri Startup Conclave 2.0</b><span>Startup innovation showcase</span></figcaption></figure>
     </div>
@@ -789,8 +874,49 @@
       <h2>Recognised for research excellence.</h2>
     </div>
     <div class="aw-grid is-centered">
+<figure class="ev-tile aw-tile aw-feature" onclick="openLightbox(this)" role="button" tabindex="0"><div class="ev-photo"><span class="ev-badge">New</span><img width="1280" height="960" loading="lazy" decoding="async" src="images/inagmet26-award.jpg" alt="Dr. Avinash Gopa receiving the Best Oral Presentation Award at INAGMET 2026, UAS Bangalore"><span class="ev-view"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3M11 8v6M8 11h6"/></svg> View</span></div><figcaption class="ev-cap"><b>INAGMET 2026 Best Oral Presentation Award</b><span>For research on weather-based crop insurance &middot; Nov 2026</span></figcaption></figure>
+      <figure class="ev-tile aw-tile aw-doc" data-d="1" onclick="openLightbox(this)" role="button" tabindex="0"><div class="ev-photo"><img width="1053" height="1400" loading="lazy" decoding="async" src="images/inagmet26-cert.jpg" alt="Best Oral Presentation Award certificate to G. Avinash for A Payout Guarantee for Weather-Based Crop Insurance: Evidence From Karnataka and a Practical Route for RWBCIS, co-authored by G. Sai Nikshiptha, G.R. Manjunatha and M. Shivakumar"><span class="ev-view"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3M11 8v6M8 11h6"/></svg> View</span></div><figcaption class="ev-cap"><b>Award certificate</b><span>Association of Agrometeorologists &amp; UAS Bangalore</span></figcaption></figure>
 <figure class="ev-tile aw-tile" onclick="openLightbox(this)" role="button" tabindex="0"><div class="ev-photo"><img width="1080" height="606" loading="lazy" decoding="async" src="images/img29.jpg" alt="Sanskriti University"><span class="ev-view"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3M11 8v6M8 11h6"/></svg> View</span></div><figcaption class="ev-cap"><b>Sanskriti University</b><span>Excellence in Research Award, Apr 2026</span></figcaption></figure>
       <figure class="ev-tile aw-tile" data-d="1" onclick="openLightbox(this)" role="button" tabindex="0"><div class="ev-photo"><img width="1080" height="681" loading="lazy" decoding="async" src="images/img30.jpg" alt="IIPM Best Paper Award"><span class="ev-view"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3M11 8v6M8 11h6"/></svg> View</span></div><figcaption class="ev-cap"><b>IIPM Best Paper Award</b><span>Agri-Tech and Plantation 5.0 (5eriMitra)</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERSHIPS -->
+<section class="sec partners" id="partnerships">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">Partnerships</span>
+      <h2>An MoU with UAS Bangalore.</h2>
+    </div>
+    <div class="mou">
+      <div class="it-card mou-card">
+        <div class="it-frame">
+          <button class="it-nav it-prev" onclick="itMove(this,-1)" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="it-nav it-next" onclick="itMove(this,1)" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          <div class="it-slide active"><img width="1400" height="933" loading="lazy" decoding="async" src="images/mou-uasb-1.jpg" alt="Avyagraha and University of Agricultural Sciences, Bangalore exchanging the signed MoU"></div>
+          <div class="it-slide"><img width="1400" height="933" loading="lazy" decoding="async" src="images/mou-uasb-3.jpg" alt="Avyagraha team in discussion with UAS Bangalore officials"></div>
+          <div class="it-slide"><img width="1400" height="933" loading="lazy" decoding="async" src="images/mou-uasb-4.jpg" alt="Meeting with UAS Bangalore officials during the MoU signing"></div>
+          <div class="it-slide"><img width="1400" height="933" loading="lazy" decoding="async" src="images/mou-uasb-2.jpg" alt="Avyagraha founders with UAS Bangalore faculty after the MoU signing"></div>
+          <div class="it-slide"><img width="1280" height="960" loading="lazy" decoding="async" src="images/mou-uasb-5.jpg" alt="Exchange of the MoU documents at UAS Bangalore"></div>
+          <div class="it-slide"><img width="1280" height="960" loading="lazy" decoding="async" src="images/mou-uasb-6.jpg" alt="Avyagraha and UAS Bangalore representatives with the signed MoU"></div>
+          <div class="it-dots"><button class="it-dot active" onclick="itShow(this.closest('.it-frame'),0)" aria-label="Photo 1"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),1)" aria-label="Photo 2"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),2)" aria-label="Photo 3"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),3)" aria-label="Photo 4"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),4)" aria-label="Photo 5"></button><button class="it-dot" onclick="itShow(this.closest('.it-frame'),5)" aria-label="Photo 6"></button></div>
+          <div class="it-count">1 / 6</div>
+        </div>
+        <div class="it-body">
+          <span class="kick">Memorandum of Understanding</span>
+          <h3>Avyagraha in partnership with the University of Agricultural Sciences, Bangalore</h3>
+          <div class="it-meta"><span>November 2026</span><span>UAS Bangalore, Bengaluru</span></div>
+        </div>
+      </div>
+      <div class="mou-text">
+        <p class="mou-lede">In November 2026, Avyagraha Research and Analytics LLP signed a Memorandum of Understanding with the University of Agricultural Sciences, Bangalore. The partnership covers the three pillars of a State Agricultural University.</p>
+        <ol class="mou-pillars">
+          <li><b>Education</b><span>Training in applied statistics, data science, AI, machine learning and large language models.</span></li>
+          <li><b>Research</b><span>Collaborative, interdisciplinary, technology-driven research on challenges in agriculture and allied sectors.</span></li>
+          <li><b>Extension</b><span>AI-powered applications, digital platforms and technology transfer for farmers and agricultural stakeholders.</span></li>
+        </ol>
+      </div>
     </div>
   </div>
 </section>
@@ -848,9 +974,10 @@
       <h2>From the Avyagraha blog.</h2>
     </div>
     <ul class="news-list">
-        <li class="news-row"><time>Apr 18, 2026</time><h3>5eriMitra AI featured at RISE Conclave 2026, hosted by CSIR-NAL, CSIR-CFTRI and CSIR-4PI</h3></li>
-        <li class="news-row"><time>Mar 06, 2026</time><h3>Avyagraha showcases agri-AI innovations at Agri Startup Conclave 2.0</h3></li>
-        <li class="news-row"><time>May 30, 2026</time><h3>R-Stat 2.0: ten-day applied statistics and analytics cohort concludes</h3></li>
+        <li class="news-row"><time datetime="2026-11-30">Nov 30, 2026</time><h3>Hands-on AI/ML session at the 10th Capacity Building Programme on Agromet Database Management, AICRPAM-CRIDA and UAS Bangalore</h3></li>
+        <li class="news-row"><time datetime="2026-11-28">Nov 28, 2026</time><h3>Best Oral Presentation Award at INAGMET 2026 for research on weather-based crop insurance</h3></li>
+        <li class="news-row"><time datetime="2026-11-26">Nov 26, 2026</time><h3>Avyagraha exhibits at INAGMET 2026, UAS GKVK, Bengaluru</h3></li>
+        <li class="news-row"><time datetime="2026-11-17">Nov 17, 2026</time><h3>Avyagraha at Bengaluru Tech Summit 2026 with TBI-CIEHB, UHS Bagalkot</h3></li>
     </ul>
   </div>
 </section>
@@ -946,7 +1073,7 @@
         <p class="foot-about">A deep-tech R&amp;D company in applied statistics, analytics, AI, automation, bioinformatics, geospatial survey and quantum research, bridging academia and industry.</p>
       </div>
       <div><h3 class="foot-h">Company</h3><ul><li><a href="#about">About-us</a></li><li><a href="#solutions">Solutions</a></li><li><a href="#industries">Industries</a></li><li><a href="#research">Research</a></li><li><a href="#why">Why us</a></li><li><a href="#blog">News</a></li></ul></div>
-      <div><h3 class="foot-h">Work</h3><ul><li><a href="#work">5eriMitra AI</a></li><li><a href="#aerial">Aerial &amp; Geospatial</a></li><li><a href="#events">Training</a></li><li><a href="#invited-talks">Invited talks</a></li><li><a href="#awards">Awards</a></li></ul></div>
+      <div><h3 class="foot-h">Work</h3><ul><li><a href="#work">5eriMitra AI</a></li><li><a href="#aerial">Aerial &amp; Geospatial</a></li><li><a href="#events">Training</a></li><li><a href="#invited-talks">Invited talks</a></li><li><a href="#awards">Awards</a></li><li><a href="#partnerships">Partnerships</a></li></ul></div>
       <div><h3 class="foot-h">Contact</h3><ul><li>Ramasagara, Ballari, Karnataka</li><li>Incubated at AIC-UASB</li><li>avinashstat@aviqlabs.com</li><li>+91 83105 79116</li><li>Mon to Sat, 9 AM to 6 PM</li><li class="foot-gst">GSTIN <span>29ACIFA6009M1Z2</span></li></ul></div>
     </div>
     <div class="foot-base">
@@ -961,6 +1088,6 @@
 
 <script src="js/logos.js?v=4ca19a80fb" defer></script>
 <script src="js/script.js?v=20261009b" defer></script>
-<script src="js/script-v4.js?v=5e3f9ade26" defer></script>
+<script src="js/script-v4.js?v=20261209p" defer></script>
 </body>
 </html>

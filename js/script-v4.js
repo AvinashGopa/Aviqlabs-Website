@@ -339,8 +339,48 @@
       });
     }
 
+    /* 3D orbs: each disc gets a soft contact shadow beneath it, an inner
+       bevel along the rim and a glass highlight across its upper half.
+       The layers sit under the icon and the label so neither is washed
+       out, and they are sized from the live radius, so they follow the
+       fitted circles on every layout. Without script the flat disc
+       remains and still reads. */
+    var SVGNS = 'http://www.w3.org/2000/svg';
+    function layer(n, cls, tag, before){
+      var el = n.querySelector('.' + cls);
+      if (!el){
+        el = document.createElementNS(SVGNS, tag);
+        el.setAttribute('class', cls);
+        el.setAttribute('aria-hidden', 'true');
+        n.insertBefore(el, before);
+      }
+      return el;
+    }
+    function buildOrbs(){
+      var r = discR;
+      nodes.forEach(function(n){
+        var disc = n.querySelector('.ab-disc');
+        if (!disc) return;
+        var shadow = layer(n, 'ab-shadow', 'ellipse', disc);
+        shadow.setAttribute('cx', 0);
+        shadow.setAttribute('cy', (r * 0.24).toFixed(1));
+        shadow.setAttribute('rx', (r * 0.92).toFixed(1));
+        shadow.setAttribute('ry', (r * 0.92).toFixed(1));
+        var depth = layer(n, 'ab-depth', 'circle', disc.nextSibling);
+        depth.setAttribute('r', (r - 3).toFixed(1));
+        var bevel = layer(n, 'ab-bevel', 'circle', depth.nextSibling);
+        bevel.setAttribute('r', (r - 6).toFixed(1));
+        var gloss = layer(n, 'ab-gloss', 'ellipse', bevel.nextSibling);
+        gloss.setAttribute('cx', 0);
+        gloss.setAttribute('cy', (-r * 0.5).toFixed(1));
+        gloss.setAttribute('rx', (r * 0.66).toFixed(1));
+        gloss.setAttribute('ry', (r * 0.36).toFixed(1));
+      });
+    }
+
     function layout(){
       fitNodes();
+      buildOrbs();
       var column = window.matchMedia('(max-width:760px)').matches;
       var W, H, pts = [];
 
@@ -386,7 +426,22 @@
         l.setAttribute('x2', x2); l.setAttribute('y2', y2);
         var len = Math.round(Math.hypot(pts[i].x, pts[i].y));
         l.style.setProperty('--len', len);
+        /* a travelling pulse rides each connector, brain to capability */
+        var pulse = l.nextElementSibling && l.nextElementSibling.classList.contains('ab-pulse')
+          ? l.nextElementSibling : null;
+        if (!pulse){
+          pulse = document.createElementNS(SVGNS, 'line');
+          pulse.setAttribute('class', 'ab-pulse');
+          pulse.setAttribute('aria-hidden', 'true');
+          pulse.style.animationDelay = (i * 0.45).toFixed(2) + 's';
+          l.parentNode.insertBefore(pulse, l.nextSibling);
+        }
+        pulse.setAttribute('x1', CX); pulse.setAttribute('y1', CY);
+        pulse.setAttribute('x2', x2); pulse.setAttribute('y2', y2);
+        pulse.style.setProperty('--len', len);
       });
+      /* each orb floats on its own phase once it has settled */
+      nodes.forEach(function(n, i){ n.style.setProperty('--bob-d', (2.6 + i * 0.37).toFixed(2) + 's'); });
 
       var brain = document.getElementById('abBrain');
       if (brain) brain.setAttribute('transform', 'translate(' + (CX - 360) + ',' + (CY - 360) + ')');
@@ -432,10 +487,19 @@
     if (reduced){ section.classList.add('emerged'); return; }   /* final state, no travel */
 
     if ('IntersectionObserver' in window){
-      var once = new IntersectionObserver(function(es){
-        es.forEach(function(e){ if (e.isIntersecting){ stage(); once.unobserve(section); } });
-      }, { threshold: 0.25 });
-      once.observe(section);
+      /* Watch the diagram itself, not the section: the section's top edge
+         arrives right under the hero, so the emergence used to play while
+         the diagram was still below the fold and was never seen. It now
+         starts once half the drawing is on screen, and resets when the
+         drawing has left the screen completely, so it plays again on the
+         next visit. */
+      var stageEl = document.getElementById('abStage') || svg;
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if (e.intersectionRatio >= 0.45 && !section.classList.contains('emerged')) stage();
+          else if (!e.isIntersecting) section.classList.remove('emerged');
+        });
+      }, { threshold: [0, 0.45] }).observe(stageEl);
 
       new IntersectionObserver(function(es){
         es.forEach(function(e){
@@ -499,8 +563,13 @@
     var btn = document.getElementById('filmPlay');
     var vid = document.getElementById('filmPlayer');
     if (!btn || !vid) return;
+    /* the markup keeps native controls for no-script visitors; with the
+       custom play button in place they only duplicate it underneath, so
+       they return once the film is actually playing */
+    vid.removeAttribute('controls');
     btn.addEventListener('click', function(){
       btn.hidden = true;
+      vid.setAttribute('controls', '');
       vid.setAttribute('preload', 'auto');
       var p = vid.play();
       if (p && p.catch) p.catch(function(){ btn.hidden = false; });
@@ -546,37 +615,149 @@
     });
   });
 
-  /* --- AERIAL: the frame opens, the facts follow, changes get a direction --- */
+  /* --- AERIAL: survey photographs drift in and out (Dec 2026) ---
+     No frame and no gallery chrome. Three photographs rest on the page
+     at a time, tilted like prints on a desk. Every few seconds one of
+     them slides away toward a random edge and a different photograph
+     slides in from another, so the set keeps changing without ever
+     repeating a fixed order. Click or press Enter on a print to see the
+     whole, uncropped survey output. */
   (function(){
-    var gal = document.getElementById('geoGal');
-    if (!gal) return;
-    var stage = gal.querySelector('.geo-stage');
     var facts = document.querySelector('.geo-facts');
-
-    onReveal(gal, function(){
-      gal.classList.add('shown');
-      setTimeout(function(){ liveWhileVisible(gal); }, 1200);
-    });
     if (facts){
       seq([].slice.call(facts.children), 0.07, 0.25);
       onReveal(facts, function(){ facts.classList.add('shown'); });
     }
 
-    /* Wrap the global control rather than replacing it, so the existing
-       prev/next buttons, dots, caption and counter keep working. */
-    var orig = window.geoShow;
-    if (typeof orig === 'function' && stage){
-      window.geoShow = function(i){
-        var slides = gal.querySelectorAll('.geo-slide');
-        var n = slides.length, from = 0;
-        for (var k = 0; k < n; k++) if (slides[k].classList.contains('active')) from = k;
-        var to = ((i % n) + n) % n;
-        if (to !== from && !reduced){
-          var fwd = ((to - from + n) % n) <= n / 2;
-          stage.setAttribute('data-dir', fwd ? 'next' : 'prev');
-        }
-        return orig.apply(this, arguments);
-      };
+    var box = document.getElementById('geoDrift');
+    if (!box) return;
+    var cards = [].slice.call(box.querySelectorAll('.gd-card'));
+    var playBtn = document.getElementById('gdPlay');
+
+    /* full-size view through the site's existing photo viewer */
+    cards.forEach(function(c){
+      function open(){
+        if (typeof window.openLightbox !== 'function') return;
+        window.openLightbox(c);
+        var cap = document.getElementById('lbCap'), fc = c.querySelector('.gd-cap');
+        if (cap && fc) cap.textContent = fc.textContent;
+      }
+      c.addEventListener('click', open);
+      c.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); }
+      });
+    });
+
+    box.classList.add('on');
+
+    /* resting places, in % of the stage: left, top and width; r = tilt */
+    var SLOTS_WIDE = [
+      { x: 1,  y: 6,  w: 41, r: -3.2 },
+      { x: 57, y: 0,  w: 41, r: 2.6 },
+      { x: 28, y: 38, w: 44, r: -1.4 }
+    ];
+    var SLOTS_NARROW = [
+      { x: 0,  y: 0,  w: 84, r: -2.4 },
+      { x: 16, y: 46, w: 84, r: 2.2 }
+    ];
+    var narrow = window.matchMedia('(max-width:760px)');
+    function slots(){ return narrow.matches ? SLOTS_NARROW : SLOTS_WIDE; }
+
+    var EDGES = ['left', 'right', 'top', 'bottom'];
+    function pick(list){ return list[Math.floor(Math.random() * list.length)]; }
+    function away(edge, r){
+      var t = edge === 'left'  ? '-150%,8%'  :
+              edge === 'right' ? '150%,-8%'  :
+              edge === 'top'   ? '6%,-170%'  : '-6%,170%';
+      return 'translate3d(' + t + ',0) rotate(' + (r * 3) + 'deg)';
+    }
+
+    var held = [];          /* card index resting in each slot */
+    var z = 10, turn = 0, timer = null;
+    var paused = false, hovering = false, onScreen = false;
+
+    function settle(card, s, edge, animate){
+      card.style.left = s.x + '%';
+      card.style.top = s.y + '%';
+      card.style.width = s.w + '%';
+      card.style.zIndex = ++z;
+      if (animate){
+        card.classList.remove('gd-out');
+        card.style.transition = 'none';
+        card.style.transform = away(edge, s.r);
+        card.style.opacity = '0';
+        void card.offsetWidth;
+        card.style.transition = '';
+      }
+      card.classList.add('gd-in');
+      card.style.transform = 'rotate(' + s.r + 'deg)';
+      card.style.opacity = '1';
+    }
+    function leave(card, s, edge){
+      card.classList.remove('gd-in');
+      card.classList.add('gd-out');
+      card.style.transform = away(edge, s.r);
+      card.style.opacity = '0';
+    }
+
+    function fill(){
+      var S = slots();
+      held = [];
+      cards.forEach(function(c){ c.classList.remove('gd-in'); c.style.opacity = '0'; });
+      for (var k = 0; k < S.length && k < cards.length; k++){
+        held.push(k);
+        (function(card, s, delay){
+          setTimeout(function(){ settle(card, s, pick(EDGES), !reduced); }, reduced ? 0 : delay);
+        })(cards[k], S[k], 250 + k * 420);
+      }
+    }
+
+    function swap(){
+      var S = slots();
+      var slot = turn % S.length; turn++;
+      var outIdx = held[slot];
+      var free = cards.map(function(_, i){ return i; })
+                      .filter(function(i){ return held.indexOf(i) < 0 && i !== outIdx; });
+      if (!free.length) return;
+      var inIdx = pick(free);
+      var outEdge = pick(EDGES), inEdge = pick(EDGES.filter(function(e){ return e !== outEdge; }));
+      leave(cards[outIdx], S[slot], outEdge);
+      setTimeout(function(){ settle(cards[inIdx], S[slot], inEdge, true); }, 380);
+      held[slot] = inIdx;
+    }
+
+    function running(){ return !reduced && !paused && !hovering && onScreen && !document.hidden; }
+    function loop(){
+      clearTimeout(timer);
+      if (running()) timer = setTimeout(function(){ swap(); loop(); }, 2900);
+    }
+
+    var started = false;
+    onReveal(box, function(){
+      cards.forEach(function(c){ var i = c.querySelector('img'); if (i) i.loading = 'eager'; });
+      started = true; fill(); loop();
+    });
+    narrow.addEventListener && narrow.addEventListener('change', function(){ if (started) fill(); });
+
+    box.addEventListener('mouseenter', function(){ hovering = true; loop(); });
+    box.addEventListener('mouseleave', function(){ hovering = false; loop(); });
+    box.addEventListener('focusin', function(){ hovering = true; loop(); });
+    box.addEventListener('focusout', function(){ hovering = false; loop(); });
+    document.addEventListener('visibilitychange', loop);
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ onScreen = es[0].isIntersecting; loop(); },
+        { threshold: 0.3 }).observe(box);
+    } else { onScreen = true; }
+
+    /* moving content that runs longer than five seconds needs a pause */
+    if (playBtn && !reduced){
+      playBtn.hidden = false;
+      playBtn.addEventListener('click', function(){
+        paused = !paused;
+        playBtn.classList.toggle('is-paused', paused);
+        playBtn.setAttribute('aria-label', paused ? 'Play moving photos' : 'Pause moving photos');
+        loop();
+      });
     }
   })();
 
@@ -790,6 +971,94 @@
       skip.focus({ preventScroll: true });
     });
     update();
+  })();
+
+  /* --- PHOTO STORIES: every multi-photo card plays itself like a story.
+     The dots become segmented progress bars along the top; the active bar's
+     fill is a CSS animation, and its animationend advances the card, so a
+     hover or keyboard focus pauses everything with one play-state rule. --- */
+  (function(){
+    var frames = [].slice.call(document.querySelectorAll('.it-frame'));
+    if (!frames.length) return;
+    var base = window.itShow;
+    if (typeof base === 'function'){
+      window.itShow = function(frame, idx){
+        base(frame, idx);
+        [].slice.call(frame.querySelectorAll('.it-dot')).forEach(function(d, j){ d.classList.toggle('seen', j < idx); });
+        var card = frame.closest('.it-card');
+        if (card) [].slice.call(card.querySelectorAll('.ex-thumb')).forEach(function(t, j){ t.classList.toggle('on', j === idx); });
+      };
+    }
+    frames.forEach(function(frame, i){
+      var slides = frame.querySelectorAll('.it-slide');
+      if (slides.length < 2) return;
+      frame.classList.add('story');
+      /* offset each card's pace so a row of cards never turns in lockstep */
+      frame.style.setProperty('--dur', (4.8 + (i % 4) * 0.45).toFixed(2) + 's');
+      /* a photo opens full size with its card's title as the caption */
+      [].slice.call(slides).forEach(function(s){
+        var img = s.querySelector('img');
+        img.addEventListener('click', function(){
+          if (typeof window.openLightbox !== 'function') return;
+          window.openLightbox(s);
+          var h = frame.closest('.it-card').querySelector('.it-body h3');
+          var cap = document.getElementById('lbCap');
+          if (h && cap) cap.textContent = h.textContent;
+        });
+      });
+      frame.addEventListener('animationend', function(e){
+        if (e.pseudoElement !== '::after') return;
+        var d = e.target;
+        if (!d.classList || !d.classList.contains('it-dot') || !d.classList.contains('active')) return;
+        var next = frame.querySelector('.it-next');
+        if (next) window.itMove(next, 1);
+      });
+    });
+    /* exhibition spreads: thumbnails pick the photo */
+    [].slice.call(document.querySelectorAll('.it-card.ex')).forEach(function(card){
+      var f = card.querySelector('.it-frame');
+      var thumbs = [].slice.call(card.querySelectorAll('.ex-thumb'));
+      seq(thumbs, 0.06, 0.35);
+      thumbs.forEach(function(t, j){ t.addEventListener('click', function(){ window.itShow(f, j); }); });
+    });
+    if (reduced || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.target.classList.toggle('playing', e.intersectionRatio >= 0.4); });
+    }, { threshold: [0, 0.4] });
+    frames.forEach(function(f){ if (f.classList.contains('story')) io.observe(f); });
+  })();
+
+  /* --- TILT: award and gallery tiles lean toward the pointer, with a
+     sheen that follows it. Fine pointers only; nothing on touch. --- */
+  (function(){
+    if (reduced || !window.matchMedia || !window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    [].slice.call(document.querySelectorAll('.aw-tile .ev-photo, .gallery .ev-tile .ev-photo')).forEach(function(ph){
+      var sheen = document.createElement('span');
+      sheen.className = 'ev-sheen'; sheen.setAttribute('aria-hidden', 'true');
+      ph.appendChild(sheen);
+      ph.classList.add('tilt');
+      ph.addEventListener('pointermove', function(e){
+        var r = ph.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        ph.style.setProperty('--ry', ((x - 0.5) * 9).toFixed(2) + 'deg');
+        ph.style.setProperty('--rx', ((0.5 - y) * 7).toFixed(2) + 'deg');
+        ph.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        ph.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        ph.classList.add('tilting');
+      });
+      ph.addEventListener('pointerleave', function(){
+        ph.classList.remove('tilting');
+        ph.style.setProperty('--rx', '0deg'); ph.style.setProperty('--ry', '0deg');
+      });
+    });
+  })();
+
+  /* --- MoU: the three pillars arrive one after another --- */
+  (function(){
+    var list = document.querySelector('.mou-pillars');
+    if (!list) return;
+    seq([].slice.call(list.children), 0.14, 0.1);
+    onReveal(list, function(){ list.classList.add('on'); });
   })();
 
 })();

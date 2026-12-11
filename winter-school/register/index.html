@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://aviqlabs.com/winter-school/register/">
 <meta property="og:title" content="Register for the Winter School on AI-Driven Scientific Computing and Data Analytics for Climate-Smart Agriculture">
 <meta property="og:description" content="SKUAST-Kashmir and Avyagraha. 21 Dec 2026 to 11 Jan 2027, 4:00 to 5:30 PM IST, live online. Fee Rs. 1,000 incl. GST. Last date: 20 Dec 2026, 11:59 PM IST.">
-<meta property="og:image" content="https://aviqlabs.com/winter-school/flyer.jpg?v=202612101549">
+<meta property="og:image" content="https://aviqlabs.com/winter-school/flyer.jpg?v=202612111717">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../images/img01.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,8 +115,8 @@ footer{border-top:1px solid var(--rule);padding:22px 0;font-size:.88rem;color:va
   <h1>Register for the <span>Winter School</span></h1>
   <p class="lead">AI-Driven Scientific Computing and Data Analytics for Climate-Smart Agriculture · <i>Python-Based Scientific Applications</i><br>SKUAST-Kashmir and Avyagraha · 21 Dec 2026 to 11 Jan 2027 (weekdays; no session on 25 Dec) · 4:00 to 5:30 PM IST · Online, live · ₹1,000 incl. GST<br><b>Last date to register: 20 Dec 2026, 11:59 PM IST.</b></p>
   <p id="regClosed" class="closed" hidden>Online registration for the Winter School closed on 20 Dec 2026 at 11:59 PM IST. For a late seat, WhatsApp <a href="https://wa.me/918310579116?text=I%20would%20like%20to%20register%20for%20the%20Winter%20School">+91 83105 79116</a> or <a href="https://wa.me/919419949355?text=I%20would%20like%20to%20register%20for%20the%20Winter%20School">+91 94199 49355</a>.</p>
-  <p id="seatsFull" class="closed" hidden><b>All 100 seats are filled. Registration is now closed.</b> For queries, WhatsApp <a href="https://wa.me/919419949355">+91 94199 49355</a> or <a href="https://wa.me/918310579116">+91 83105 79116</a>.</p>
-  <p id="seatsLeft" class="seats-left">Only 100 seats. Registration closes automatically once all 100 are filled.</p>
+  <p id="seatsFull" class="closed" hidden><b>All 150 seats are filled. Registration is now closed.</b> For queries, WhatsApp <a href="https://wa.me/919419949355">+91 94199 49355</a> or <a href="https://wa.me/918310579116">+91 83105 79116</a>.</p>
+  <p id="seatsLeft" class="seats-left">Only 150 seats. Registration closes automatically once all 150 are filled.</p>
   <p class="cert-note"><b>Certificate:</b> 75% attendance is mandatory, and a score of at least 75% in the online quiz is required for certification.</p>
   <p id="notReady" class="closed" hidden>Online registration opens shortly. To reserve a seat now, WhatsApp <a href="https://wa.me/918310579116?text=I%20would%20like%20to%20register%20for%20the%20Winter%20School">+91 83105 79116</a> or <a href="https://wa.me/919419949355?text=I%20would%20like%20to%20register%20for%20the%20Winter%20School">+91 94199 49355</a>.</p>
 
@@ -184,8 +184,8 @@ footer{border-top:1px solid var(--rule);padding:22px 0;font-size:.88rem;color:va
     <h2>You're registered!</h2>
     <p style="margin:0">Your registration ID</p>
     <div class="rid" id="rid">WSP26-000</div>
-    <p>A confirmation has been sent to <b id="remail"></b>, with the link to join the participants&#8217; WhatsApp group. Your seat is confirmed once we verify the payment; the Google Meet link follows by email and WhatsApp before 21 December.</p>
-    <p><a href="../Winter-School-on-Python-Brochure.pdf?v=202612101549" download="Winter-School-on-Python-Brochure.pdf" type="application/pdf">Download the brochure</a> · <a href="../">Back to the Winter School</a></p>
+    <p>A confirmation has been sent to <b id="remail"></b>, with the link to join the participants&#8217; WhatsApp group. Your seat is confirmed once we verify the payment; the Zoom meeting link follows by email and WhatsApp before 21 December.</p>
+    <p><a href="../Winter-School-on-Python-Brochure.pdf?v=202612111717" download="Winter-School-on-Python-Brochure.pdf" type="application/pdf">Download the brochure</a> · <a href="../">Back to the Winter School</a></p>
   </div>
   <p style="font-size:.88rem;color:var(--muted);margin-top:22px">Need help? Call or WhatsApp <a href="https://wa.me/919419949355">+91 94199 49355</a> or <a href="https://wa.me/918310579116">+91 83105 79116</a>, or email <a href="mailto:avinashstat@aviqlabs.com">avinashstat@aviqlabs.com</a>.</p>
 </div></main>
@@ -209,7 +209,7 @@ var DRAFT_KEY = "wsp26-draft";
   /* Registration closes automatically at this time (IST). */
   var CLOSES_AT = new Date("2026-12-20T23:59:59+05:30").getTime();
   if (Date.now() >= CLOSES_AT) { $("regClosed").hidden = false; $("seatsLeft").hidden = true; form.hidden = true; return; }
-  /* Seat limit: the server closes registration at 100; show what is left. */
+  /* Seat limit: the server closes registration at 150; show what is left. */
   function seatsFull(){ $("seatsFull").hidden = false; $("seatsLeft").hidden = true; form.hidden = true; }
   fetch(BACKEND_URL).then(function(r){ return r.json(); }).then(function(st){
     if (st && st.full) { seatsFull(); return; }
